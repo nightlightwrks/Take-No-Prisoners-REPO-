@@ -5,6 +5,9 @@
 
 define e = Character("Eileen")
 default diceroll = Twod6()
+default seen_labels = []
+default choice_list = []
+
 
 default aero = Aero(Character("Aero"), {"Affluence": 0,
                                         "Arrogance": 0, 
@@ -18,7 +21,7 @@ define clem = Character("Clementine")
 define selene = Character("Selene")
 define lynx = Character("Lynx")
 
-
+ 
 # The game starts here.
 
 label start:

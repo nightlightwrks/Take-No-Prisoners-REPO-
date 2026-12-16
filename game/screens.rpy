@@ -209,7 +209,12 @@ screen choice(items):
 
     vbox:
         for i in items:
-            textbutton i.caption action i.action
+            if i.kwargs.get("c_id"):
+                
+                textbutton i.caption action[i.action, Function(choice_list.append, i.kwargs.get("c_id")) ]
+            else:
+                textbutton i.caption action i.action
+                
 
 
 style choice_vbox is vbox

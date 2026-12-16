@@ -633,5 +633,5 @@ label common_route_b:
     aero.c "(It sounds so… martyr-ish.)"
 
     "Aero never plans to lift anyone up but himself."
-    return 
+    jump chapter_2 
     

@@ -32,13 +32,33 @@ init python:
             self.mood = mood 
         
         def statMath(self, stat, value):
-            self.stats[stat] += value 
+            if isinstance(stat, tuple):
+                if isinstance(value, tuple):
+                    for word, num in zip(stat, value):
+                        self.stats[word] += num 
+                else:
+                    for word in stat:
+                        self.stats[word] += value 
+                        
+            else:
+                
+                self.stats[stat] += value
             
-            clamp(self.stats[stat], 0, 100)
+            if isinstance(stat, tuple):
+                for i in stat:
+                    self.stats[i] = 0 if self.stats[i] < 0 else 100 if self.stats[i] > 100 else self.stats[i]
+            
+            else:
+                        
+                self.stats[stat] = 0 if self.stats[stat] < 0 else 100 if self.stats[stat] > 100 else self.stats[stat]
+                
+            
         
         def moodMath(self, value):
             self.mood += value 
-            clamp(self.mood, 1, 12)
+            
+            self.mood = 0 if self.mood < 0 else 12 if self.mood >12 else self.mood
+            
         
         @property 
         def g_mood(self):
@@ -70,4 +90,15 @@ init python:
                 
         
         
-                
+    def log_label(name, abnormal):
+        '''
+        Logs labels we have been to.
+        '''
+        try:
+            
+            seen_labels.append(name)
+        except NameError:
+            pass 
+       
+    
+    config.label_callbacks = [log_label]            
