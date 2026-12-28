@@ -53,6 +53,8 @@ label start:
 
     e "Once you add a story, pictures, and music, you can release it to the world!"
 
+    call debug_layeredimages
+
     # This ends the game.
     jump common_route
 
